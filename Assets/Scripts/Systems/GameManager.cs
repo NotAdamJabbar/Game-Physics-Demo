@@ -42,6 +42,7 @@ public class GameManager : MonoBehaviour
         countdownText.text = "";
     if(timeLeft<=0)
     PlayerManager.Instance.StartGame();
+    gameUI.SetActive(true);
 }
 
     public void RestartGame(float delay)

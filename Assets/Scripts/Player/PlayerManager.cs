@@ -30,6 +30,7 @@ public class PlayerManager : MonoBehaviour
 
     public void setGrounded(bool ground){
         isGrounded = ground;
+        anim.SetBool("Jumping", !isGrounded);
     }
     public bool getGrounded(){
         return isGrounded;
@@ -39,5 +40,6 @@ public class PlayerManager : MonoBehaviour
         state = PlayerState.Dead;
         ragdoll.EnableRagdoll();
         GameManager.Instance.FadeInDeadUI();
+        GameManager.Instance.gameUI.SetActive(false);
     }
 }

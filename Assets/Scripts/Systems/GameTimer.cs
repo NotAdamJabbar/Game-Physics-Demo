@@ -1,6 +1,5 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class GameTimer : MonoBehaviour
 {
@@ -9,21 +8,27 @@ public class GameTimer : MonoBehaviour
 
     public TMP_Text timerText;
 
+    void Start()
+    {
+        currentTime = startingTime;
+    }
 
     void Update()
     {
-        if (PlayerManager.Instance.state != PlayerManager.PlayerState.Playing) return;
-
+        if (PlayerManager.Instance.state == PlayerManager.PlayerState.Playing){
+            
         if (currentTime > 0f)
         {
             currentTime -= Time.deltaTime;
+            UpdateTimerDisplay();
             if (currentTime < 0f) 
             {
                 currentTime = 0f;
-            UpdateTimerDisplay();
             PlayerManager.Instance.KillPlayer();
             }
         }
+        }
+
     }
 
     void UpdateTimerDisplay()
