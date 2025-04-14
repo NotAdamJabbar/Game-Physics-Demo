@@ -21,8 +21,15 @@ public class PlayerController : MonoBehaviour
         if(PlayerManager.Instance.state != PlayerManager.PlayerState.Playing) return;
         float move = Input.GetAxis("Horizontal");
 
-        if (move>0) transform.rotation = Quaternion.Euler(0f, 90f, 0f);
-        if(move<0) transform.rotation = Quaternion.Euler(0f, -90f, 0f);
+        if (move > 0.1f || move < -0.1f)
+        {
+            if (move > 0) transform.rotation = Quaternion.Euler(0f, 90f, 0f);
+            if (move < 0) transform.rotation = Quaternion.Euler(0f, -90f, 0f);
+            PlayerManager.Instance.anim.SetBool("isMoving", true);
+        } else
+        {
+            PlayerManager.Instance.anim.SetBool("isMoving", false);
+        }
         
         Vector3 velocity = rb.velocity;
         velocity.x = move * moveSpeed;
