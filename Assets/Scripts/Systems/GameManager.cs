@@ -11,7 +11,12 @@ public class GameManager : MonoBehaviour
     public GameObject mainMenuUI, gameUI, deadUI, winUI;
     public TMP_Text countdownText;
 
-    public float countdownTime = 3f;
+    [SerializeField] float countdownTime = 3f;
+
+    [SerializeField] private TMP_Text messageText;
+    [SerializeField] private float fadeDuration = 2f;
+
+    private Coroutine messageCoroutine;
 
     private void Awake()
     {
@@ -48,19 +53,22 @@ public class GameManager : MonoBehaviour
     public void RestartGame(float delay)
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
-        //StartCoroutine(RestartAfterDelay(delay));
-    }
-
-    private IEnumerator RestartAfterDelay(float delay)
-    {
-        yield return new WaitForSeconds(delay);
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
     
     public void FadeInDeadUI(float duration = 1f)
 {
     StartCoroutine(FadeInUI(deadUI, duration));
 }
+
+    public void FadeInWinUI(float duration = 1f)
+{
+    StartCoroutine(FadeInUI(winUI, duration));
+}
+
+    public void QuitGame()
+    {
+        Application.Quit();
+    }
 
 private IEnumerator FadeInUI(GameObject uiObject, float duration)
 {
@@ -87,5 +95,31 @@ private IEnumerator FadeInUI(GameObject uiObject, float duration)
     canvasGroup.alpha = 1f;
     canvasGroup.interactable = true;
     canvasGroup.blocksRaycasts = true;
-}
+} 
+public void ShowMessage(string message)
+    {
+        if (messageCoroutine != null) StopCoroutine(messageCoroutine);
+        messageCoroutine = StartCoroutine(FadeMessage(message));
+    }
+
+    private IEnumerator FadeMessage(string message)
+    {
+        messageText.text = message;
+        Color originalColor = messageText.color;
+        originalColor.a = 1f;
+        messageText.color = originalColor;
+
+        yield return new WaitForSeconds(1f);
+
+        float timer = 0f;
+        while (timer < fadeDuration)
+        {
+            timer += Time.deltaTime;
+            float alpha = Mathf.Lerp(1f, 0f, timer / fadeDuration);
+            messageText.color = new Color(originalColor.r, originalColor.g, originalColor.b, alpha);
+            yield return null;
+        }
+
+        messageText.text = "";
+    }
 }
